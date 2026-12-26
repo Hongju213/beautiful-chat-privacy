@@ -1,0 +1,11 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>아름다운 통역</title><style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#eef5fb;color:#12323f;font:700 28px system-ui,sans-serif}
+img{width:128px;height:128px;border-radius:30px}
+a{background:#0068b4;color:#fff;text-decoration:none;font-size:22px;padding:20px 72px;border-radius:20px}
+</style></head><body><img src="icon.png" alt=""><div id="n"></div><a id="go"></a><script>
+// 방 번호와 비밀번호는 # 뒤에 있어 서버로 가지 않고, 이 폰에서 앱으로만 넘어간다.
+var P='com.microutil.beautifulchat',S='https://play.google.com/store/apps/details?id='+P,h=location.hash.slice(1),k=h.indexOf('.'),id=k<0?h:h.slice(0,k),pin=k<0?'':h.slice(k+1),
+L=(navigator.language||'').toLowerCase(),t=L.indexOf('ko')==0?['아름다운 통역','열기']:/^(fil|tl|ilo)/.test(L)?['Beautiful Chat','Buksan']:['Beautiful Chat','Open'],
+u=/Android/i.test(navigator.userAgent)&&/^[0-9a-f-]{8,64}$/i.test(id)?'intent://r/'+id+(pin?'?p='+encodeURIComponent(decodeURIComponent(pin)):'')+'#Intent;scheme=beautifulchat;package='+P+';S.browser_fallback_url='+encodeURIComponent(S)+';end':S,g=document.getElementById('go');
+document.title=t[0];document.getElementById('n').textContent=t[0];g.textContent=t[1];g.href=u;if(u!=S)location.replace(u)
+</script></body></html>
